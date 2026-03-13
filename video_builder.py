@@ -52,12 +52,21 @@ def build_video(audio_path, title, keyword, output_path):
                 .with_duration(duration)\
                 .with_opacity(0.5)
 
-    # Title text
+    # Find available font on Windows
+    import subprocess
+    font_path = "C:/Windows/Fonts/arial.ttf"
+    if not os.path.exists(font_path):
+        font_path = "C:/Windows/Fonts/calibri.ttf"
+    if not os.path.exists(font_path):
+        font_path = "C:/Windows/Fonts/verdana.ttf"
+    if not os.path.exists(font_path):
+        font_path = "C:/Windows/Fonts/tahoma.ttf"
+
     txt = TextClip(
         text=title[:60],
         font_size=55,
         color="white",
-        font="Arial",
+        font=font_path,
         size=(1600, None),
         method="caption"
     ).with_position(("center", 80)).with_duration(6)
